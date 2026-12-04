@@ -5,6 +5,8 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
@@ -25,6 +27,18 @@ public class RadioActivity extends Activity {
     // STREAM can hold several links separated by "|": the next one is tried each time the current one fails.
     private final String[] links = BuildConfig.STREAM.split("\\|");
     private int link = 0;
+    // Goes quiet when something else takes the audio (the adhan) and rejoins the live stream when it is given back.
+    private final AudioFocusRequest focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setOnAudioFocusChangeListener(change -> {
+                if (change == AudioManager.AUDIOFOCUS_GAIN) {
+                    play();
+                } else if (change != AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
+                    handler.removeCallbacksAndMessages(null);
+                    release();
+                    status.setText("متوقفة مؤقتاً");
+                }
+            }, handler)
+            .build();
 
     @Override
     protected void onCreate(Bundle b) {
@@ -66,12 +80,14 @@ public class RadioActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        getSystemService(AudioManager.class).requestAudioFocus(focus);
         play();
     }
 
     @Override
     protected void onStop() {
         super.onStop();
+        getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);
         handler.removeCallbacksAndMessages(null);
         release();
         finish(); // Home or another app: stop the radio and do not come back to a silent screen.
