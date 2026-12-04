@@ -1,6 +1,6 @@
 {
   "name": "sakina-tv",
-  "owner": { "name": "shariefabdelmonem-netizen" },
+  "owner": { "name": "shariefabdelmonem" },
   "plugins": [
     { "name": "sakina-tv", "source": "./", "description": "نظّف تلفزيونك وخلّه يأذّن ويذكّرك بالصلاة", "version": "1.2.0" }
   ]

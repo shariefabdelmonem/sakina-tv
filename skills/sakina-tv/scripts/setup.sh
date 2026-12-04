@@ -4,7 +4,7 @@
 # On Windows this runs in Git Bash (the shell Claude Code uses there) and installs with winget.
 set -e
 W=~/sakina-tv; mkdir -p "$W"
-REPO="${SAKINA_REPO:-https://github.com/shariefabdelmonem-netizen/sakina-tv}"
+REPO="${SAKINA_REPO:-https://github.com/shariefabdelmonem/sakina-tv}"
 
 case "$(uname -s)" in
   Darwin) OS=mac ;;

@@ -14,7 +14,7 @@
 
 ![سكينة TV على تلفزيون حقيقي](docs/demo.gif)
 
-### [⬇️ نزّل سكينة TV](https://github.com/shariefabdelmonem-netizen/sakina-tv/releases/latest/download/sakina-tv.zip)
+### [⬇️ نزّل سكينة TV](https://github.com/shariefabdelmonem/sakina-tv/releases/latest/download/sakina-tv.zip)
 
 **[وبعدين 3 خطوات بس](#start)**
 
@@ -87,7 +87,7 @@
 <a name="start"></a>
 ## 🚀 الطريقة: 3 خطوات بس
 
-**1. نزّل [sakina-tv.zip](https://github.com/shariefabdelmonem-netizen/sakina-tv/releases/latest/download/sakina-tv.zip)** وارفعه في تطبيق Claude:
+**1. نزّل [sakina-tv.zip](https://github.com/shariefabdelmonem/sakina-tv/releases/latest/download/sakina-tv.zip)** وارفعه في تطبيق Claude:
 **Settings ← Capabilities ← Skills ← Upload skill**
 
 **2. افتح تبويب Code**، اختار أي فولدر (مثلاً Documents)، واكتب: **سكينة**
@@ -100,7 +100,7 @@
 <summary>بتستخدم Claude Code من التيرمنال؟</summary>
 
 ```
-/plugin marketplace add shariefabdelmonem-netizen/sakina-tv
+/plugin marketplace add shariefabdelmonem/sakina-tv
 /plugin install sakina-tv@sakina-tv
 ```
 
