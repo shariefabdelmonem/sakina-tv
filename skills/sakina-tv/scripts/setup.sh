@@ -71,6 +71,27 @@ E
 fi
 
 [ -d "$W/app" ] || git clone -q "$REPO" "$W/app"
+# An older copy is brought up to date. This household's settings (the sakina.* lines in gradle.properties: city,
+# method, adhan choice) are saved first and put back; the adhan recording is untracked, so git leaves it alone.
+# If the update cannot be applied cleanly (offline, or other files edited by hand), the copy stays as it was.
+update_app() (
+  cd "$W/app" || exit 0
+  P=sakina-app/gradle.properties
+  [ -d .git ] && [ -f "$P" ] || exit 0
+  cp "$P" "$W/gradle.properties.mine"
+  git checkout -q -- "$P"
+  if git pull -q --ff-only >/dev/null 2>&1; then
+    awk -F= 'NR == FNR { if ($1 ~ /^sakina\./) mine[$1] = $0; next }
+             $1 in mine { print mine[$1]; delete mine[$1]; next }
+             { print }
+             END { for (k in mine) print mine[k] }' "$W/gradle.properties.mine" "$P" > "$W/gradle.properties.new"
+    cat "$W/gradle.properties.new" > "$P"; rm -f "$W/gradle.properties.new"
+  else
+    cp "$W/gradle.properties.mine" "$P"
+    echo "UPDATE_SKIPPED: $W/app was left as it was (offline, or files edited by hand)"
+  fi
+)
+update_app
 [ -d "$W/cleanyourtv" ] || git clone -q https://github.com/Gathin23/cleanyourtv "$W/cleanyourtv"
 # Forward slashes even on Windows: local.properties is a Java properties file, where a backslash is an escape.
 for d in "$W/app/sakina-app" "$W/cleanyourtv/launcher" "$W/cleanyourtv/addons/prayer-times"; do
